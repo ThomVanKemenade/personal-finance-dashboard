@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Finance Dashboard</title>
+<meta name="description" content="A locally hosted personal finance app for Windows. No bank connection; your financial data stays on your computer.">
+<style>
+  :root { --bg: #f6f5f1; --card: #fff; --text: #1a1a1a; --muted: #5f5f5a; --line: #e2e0da; --accent: #1f4fd1; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131312; --card: #1d1d1b; --text: #ededea; --muted: #a5a59e; --line: #33332f; --accent: #8aa8ff; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 40px 0 12px; }
+  .muted { color: var(--muted); }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  figure { margin: 28px 0 0; }
+  figcaption { font-size: 14px; margin-top: 6px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .plan h3 { margin: 0; }
+  .price { font-size: 28px; font-weight: 700; margin: 4px 0 8px; }
+  a { color: var(--accent); }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Personal Finance Dashboard</h1>
+  <p class="muted">Published by Lola, part of Valerie.</p>
+
+  <p>Personal Finance Dashboard is a locally hosted personal finance app for Windows. It runs entirely on your own computer and has no bank integration: you never connect a bank account or share login details. You simply import the bank exports you download yourself. Your financial data stays on your computer: no cloud storage, never sent to third parties.</p>
+  <p>It's an easy tool to categorize, organize and understand multiple incomes and payment streams across all your accounts. Simple Excel input sheets and smart rules sort every transaction. Clear dashboards then give deep insight into spending, fixed costs, cash flow, balances, net worth, investments, loans and long-term trends.</p>
+
+  <figure>
+    <img src="overview.png" alt="The Overview page with spending, money left over, net worth and a to-do list">
+    <figcaption class="muted">The Overview, shown with made-up demo data.</figcaption>
+  </figure>
+
+  <h2>Pricing</h2>
+  <div class="plans">
+    <section class="plan">
+      <h3>Free</h3>
+      <div class="price">€0</div>
+      <ul>
+        <li>Overview, search and statement</li>
+        <li>Cash flow, fixed costs and balance</li>
+        <li>Categorizing with your own rules</li>
+        <li>Pots, repayments and reports</li>
+      </ul>
+      <p class="muted">Windows download coming soon.</p>
+    </section>
+    <section class="plan">
+      <h3>Premium</h3>
+      <div class="price">€1.99 <small class="muted">one-time</small></div>
+      <p>Everything in Free, plus:</p>
+      <ul>
+        <li>Investing and tax help</li>
+        <li>Life: trips, concerts, homes, hobbies and health</li>
+        <li>Household and shared-costs groups</li>
+        <li>Owned home, student loan and loans ahead</li>
+        <li>Collections</li>
+      </ul>
+      <p>One license key, for up to 7 computers.</p>
+      <p class="muted">Available when the Windows download is released.</p>
+    </section>
+  </div>
+
+  <h2>Requirements and privacy</h2>
+  <p>Windows 10 or 11. Rabobank and ABN AMRO exports are recognized; for another bank you describe the columns of its CSV file.</p>
+  <p>Your bank files, profile and results stay on your computer. The app uses the internet to check a Premium license key (through Polar) and, only after you allow it, to look up share prices (Yahoo Finance).</p>
+  <p>Payments are handled by Polar, the reseller and merchant of record.</p>
+
+  <footer class="muted">
+    <p>Questions or problems: <a href="mailto:valeriedeplant@gmail.com">valeriedeplant@gmail.com</a></p>
+    <p>Not financial or tax advice. No warranty. Use at your own risk.</p>
+  </footer>
+</main>
+</body>
+</html>
