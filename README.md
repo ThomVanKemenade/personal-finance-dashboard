@@ -4,59 +4,48 @@ A personal finance app for Windows without a bank connection. Your financial dat
 
 **[Download free](https://buy.polar.sh/polar_cl_0DqiUiFQvaiHI3JBzxmzzrzy6dfNiv3OBw3Cs0hA2s7)** · **[Buy Premium](https://buy.polar.sh/polar_cl_9AwnfuyKlXugsbz1jVlJAnjLIMRIghfmYlmr008aVcl)** · [Website (EN / NL)](https://thomvankemenade.github.io/personal-finance-dashboard/)
 
-![Money at a glance](img/money.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/networth-dark.png"><img src="img/networth-light.png" width="486" alt="Net worth over 2026, rising from about 49,000 to 63,000 euro"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/spending-dark.png"><img src="img/spending-light.png" width="486" alt="Bars per category: mortgage interest, groceries, health insurance and more"></picture>
 
-## Categorizing takes minutes, not evenings
+Your net worth next to where the money goes.
 
-The app puts the biggest groups without a category on top. One click makes a rule for all of them, and for every payment like it that comes later.
+## Categorize
 
-![List of counterparties without a category, each with a button Rule for all](img/groups.png)
+**1. See what is still open.** Payments without a category, grouped by counterparty.
 
-![Dialog Make a rule: if the counterparty contains a text, then it gets a category; 69 transactions match](img/rule.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/groups-dark.png"><img src="img/groups-light.png" width="864" alt="Counterparties without a category, each with a button Rule for all"></picture>
 
-## Or go down the list
+**2. One rule for all of them.** Preview how many payments it matches. It also works on future ones.
 
-Pick a category per payment. Where the app recognizes one, it suggests it and shows how sure it is.
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/rule-dark.png"><img src="img/rule-light.png" width="684" alt="Dialog Make a rule: if the counterparty contains supermarket express, it becomes Groceries; 20 transactions match"></picture>
 
-![Transactions with a category picker; some already suggest Groceries with 67 percent](img/categorize.png)
+**3. Or accept the suggestion.** The app recognises similar counterparties and proposes a category.
 
-## Every month at a glance
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/suggest-dark.png"><img src="img/suggest-light.png" width="1026" alt="Payments with a suggested category, Groceries with 67 percent"></picture>
 
-Income against fixed costs, everyday necessities, discretionary and one-off spending, and the categories that take most.
+## Your balance sheet
 
-![Chart per month with stacked spending and an income line](img/cashflow.png)
+What you own, what you owe and what is yours.
 
-![Bars per category: rent, groceries, health insurance and more](img/where.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/balance-dark.png"><img src="img/balance-light.png" width="934" alt="Balance sheet: bank accounts, investments and own home against mortgage, student loan and net worth"></picture>
 
-## Follow every euro
+## A report per month
 
-From where it came in to where it went.
+What came in and went out, compared with a usual month. Save it as PDF.
 
-![Flow diagram from income to spending, investing and savings](img/moneyflow.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/month_report-dark.png"><img src="img/month_report-light.png" width="810" alt="Monthly report of July 2026"></picture>
 
-## See what returns every month
+## And per year
 
-Rent, insurance, subscriptions and memberships, with the yearly ones where they belong.
+The same page for the whole year.
 
-![Chart of fixed costs per month with rent on its own line](img/fixed.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/year_report-dark.png"><img src="img/year_report-light.png" width="810" alt="Year to date report of 2026"></picture>
 
-## What you own, minus what you owe
+## One statement for all accounts
 
-Accounts, cash, investments and loans add up to your net worth.
+Every payment with its category.
 
-![Bars from checking, savings, cash, investments and student loan to net worth](img/balance.png)
-
-## Your investments, honestly
-
-What you put in, what it is worth now and the return per year after fees.
-
-![Portfolio value against the money put in, with result and yearly return](img/investing.png)
-
-## Close the month with a checklist
-
-Get everything in, sort the transactions, look at the result. The app keeps track of what is still open.
-
-![Month close with three columns of open and finished tasks](img/month.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/statement-dark.png"><img src="img/statement-light.png" width="1064" alt="Statement with all payments of November 2026 and their categories"></picture>
 
 ## Your data stays on your PC
 
