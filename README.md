@@ -1,4 +1,4 @@
-# Personal Finance Dashboard
+# Lola · Personal Finance Dashboard
 
 A personal finance app for Windows without a bank connection. Your financial data stays on your computer: no cloud storage, never sent to third parties.
 
