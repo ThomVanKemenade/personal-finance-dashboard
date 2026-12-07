@@ -6,8 +6,8 @@
 <title>Personal Finance Dashboard</title>
 <meta name="description" content="A locally hosted personal finance app for Windows. No bank connection; your financial data stays on your computer.">
 <style>
-  :root { --bg: #f6f5f1; --text: #1a1a1a; --muted: #55554f; --line: #dedcd4; --accent: #1f4fd1; --band: #142a63; --on-band: #fff; --on-band-muted: #c6d2f5; --shadow: 0 18px 50px -18px rgb(16 28 66 / .45); }
-  @media (prefers-color-scheme: dark) { :root { --bg: #131312; --text: #ededea; --muted: #aeaea7; --line: #33332f; --accent: #8aa8ff; --band: #101c42; --shadow: 0 18px 50px -18px rgb(0 0 0 / .8); } }
+  :root { --bg: #f6f5f1; --text: #1a1a1a; --muted: #55554f; --line: #dedcd4; --accent: #1f4fd1; --band: #142a63; --on-band: #fff; --on-band-muted: #c6d2f5; --shadow: 0 18px 50px -18px rgb(16 28 66 / .45); --out: #8a5200; --in: #0b6b37; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131312; --text: #ededea; --muted: #aeaea7; --line: #33332f; --accent: #8aa8ff; --band: #101c42; --shadow: 0 18px 50px -18px rgb(0 0 0 / .8); --out: #f0b562; --in: #6fd39b; } }
   * { box-sizing: border-box; }
   html[data-l="en"] [lang="nl"], html[data-l="nl"] [lang="en"]:not(html) { display: none; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
@@ -33,22 +33,41 @@
   details { margin: 6px auto 0; max-width: 720px; font-size: 15px; }
   summary { cursor: pointer; padding: 8px; }
   .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 32px; text-align: left; }
-  .plans h2 { margin: 8px 0 0; font-size: 17px; }
+  .plans h2 { margin: 8px 0 0; font-size: 24px; }
   .plans ul { margin: 6px 0; padding-left: 20px; }
-  .frame { display: block; line-height: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .frame { display: block; width: 100%; margin: 0 auto; line-height: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
   .frame img { width: 100%; height: auto; }
   .hero { margin-top: -110px; }
   .hero .frame { border: 0; box-shadow: var(--shadow); }
   .caption { text-align: center; font-size: 14px; color: var(--muted); margin: 14px 0 0; }
-  .intro { max-width: 62ch; margin: 64px auto 0; text-align: center; font-size: 20px; }
-  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; align-items: center; margin-top: 72px; }
-  .feature p { margin: 0; color: var(--muted); }
-  .feature:nth-of-type(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .feature:nth-of-type(even) > div { order: 2; }
+  .intro { max-width: 62ch; margin: 56px auto 0; text-align: center; font-size: 20px; }
+  .feature { margin-top: 88px; text-align: center; }
+  .feature > p { max-width: 62ch; margin: 0 auto 24px; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pair .shots { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
+  #data { margin-top: 104px; scroll-margin-top: 20px; }
+  #data > h2 { text-align: center; font-size: clamp(28px, 4vw, 44px); margin-bottom: 24px; }
+  h3 { font-size: 18px; margin: 0 0 4px; line-height: 1.3; }
+  .pc, .net { border-radius: 16px; padding: 22px; }
+  .pc { background: var(--band); color: var(--on-band); }
+  .net { border: 2px dashed var(--line); margin-top: 16px; }
+  .place { margin: 0 0 14px; font-weight: 700; font-size: 19px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .steps li { position: relative; background: #fff; color: #1a1a1a; border-radius: 10px; padding: 14px; }
+  .steps p { margin: 0; font-size: 14px; line-height: 1.5; color: #55554f; }
+  .arrow { position: absolute; right: -28px; top: calc(50% - 12px); color: #fff; }
+  .never { margin: 18px 0 0; text-align: center; font-weight: 600; font-size: 19px; }
+  .net ul { list-style: none; margin: 0; padding: 0; }
+  .net li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .net li p, .note { margin: 0; font-size: 14px; color: var(--muted); }
+  .net b { display: block; font-size: 14px; }
+  .out b { color: var(--out); }
+  .in b { color: var(--in); }
+  .note { border-top: 1px solid var(--line); padding-top: 12px; }
   .more { border-top: 1px solid var(--line); margin-top: 88px; padding-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
   .more li { margin-bottom: 6px; }
   footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 16px 0 40px; font-size: 14px; color: var(--muted); }
-  @media (max-width: 760px) { .feature, .feature:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 52px; } .feature:nth-of-type(even) > div { order: 0; } .band { padding-bottom: 100px; } .hero { margin-top: -70px; } }
+  @media (max-width: 760px) { .frame { overflow-x: auto; } .frame img { min-width: 620px; } .pair .shots, .steps, .net li { grid-template-columns: minmax(0, 1fr); } .net li { gap: 8px; } .arrow { right: calc(50% - 12px); top: auto; bottom: -28px; transform: rotate(90deg); } .feature { margin-top: 56px; } .band { padding-bottom: 100px; } .hero { margin-top: -70px; } }
   @media (prefers-reduced-motion: no-preference) { .btn { transition: transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s; } }
 </style>
 </head>
@@ -75,43 +94,64 @@
 
 <main class="wrap">
   <div class="hero">
-    <a class="frame" href="img/overview.png"><picture>
-      <source srcset="img/overview-dark.png" media="(prefers-color-scheme: dark)">
-      <img src="img/overview.png" width="2000" height="1250" alt="Overview page with spending, money left over and net worth" data-alt-en="Overview page with spending, money left over and net worth" data-alt-nl="Overzichtspagina met uitgaven, wat overblijft en vermogen">
-    </picture></a>
+    <a class="frame" style="max-width:1076px" href="img/money.png"><img src="img/money.png" width="2152" height="338" alt="Spent, left over, net worth and investments for one month" data-alt-en="Spent, left over, net worth and investments for one month" data-alt-nl="Uitgegeven, overgehouden, vermogen en beleggingen voor één maand"></a>
     <p class="caption"><span lang="en">All screenshots show made-up demo data. Click one to see it full size.</span><span lang="nl">Alle schermafbeeldingen tonen verzonnen demodata. Klik erop voor volledig formaat.</span></p>
   </div>
 
-  <p class="intro"><span lang="en">Import the bank exports you download yourself. Simple Excel input sheets and smart rules sort every transaction; clear dashboards show where it all went.</span><span lang="nl">Importeer de bankexports die je zelf downloadt. Eenvoudige Excel-invoerbladen en slimme regels sorteren elke transactie; heldere dashboards laten zien waar alles bleef.</span></p>
+  <p class="intro"><span lang="en">Import the bank exports you download yourself. Simple Excel input sheets and smart rules sort every transaction; clear dashboards show where it all went.</span><span lang="nl">Importeer de bankexports die je zelf downloadt. Eenvoudige Excel-invoerbladen en slimme regels sorteren elke transactie; heldere dashboards laten zien waar alles bleef.</span> <a href="#data"><span lang="en">Where does your data go?</span><span lang="nl">Waar gaan je gegevens heen?</span></a></p>
 
-    <section class="feature">
-      <div><h2><span lang="en">Cash flow</span><span lang="nl">Cashflow</span></h2><p><span lang="en">Income, spending, savings and investments per month, split into fixed, everyday, discretionary and one-off.</span><span lang="nl">Inkomen, uitgaven, sparen en beleggen per maand, verdeeld in vast, dagelijks, vrij en eenmalig.</span></p></div>
-      <a class="frame" href="img/cash-flow.png"><img src="img/cash-flow.png" width="2000" height="1250" loading="lazy" alt="Cash flow page with totals, a monthly chart and top categories" data-alt-en="Cash flow page with totals, a monthly chart and top categories" data-alt-nl="Cashflowpagina met totalen, een maandgrafiek en de grootste categorieën"></a>
+    <section class="feature ">
+      <h2><span lang="en">Categorizing takes minutes, not evenings</span><span lang="nl">Categoriseren kost minuten, geen avonden</span></h2><p><span lang="en">The app puts the biggest groups without a category on top. One click makes a rule for all of them, and for every payment like it that comes later.</span><span lang="nl">De app zet de grootste groepen zonder categorie bovenaan. Eén klik maakt een regel voor allemaal, en voor elke vergelijkbare betaling die nog komt.</span></p>
+      <div class="shots"><a class="frame" style="max-width:1026px" href="img/groups.png"><img src="img/groups.png" width="2052" height="408" loading="lazy" alt="List of counterparties without a category, each with a button Rule for all" data-alt-en="List of counterparties without a category, each with a button Rule for all" data-alt-nl="Lijst met tegenpartijen zonder categorie, elk met een knop Rule for all"></a><a class="frame" style="max-width:684px" href="img/rule.png"><img src="img/rule.png" width="1368" height="664" loading="lazy" alt="Dialog Make a rule: if the counterparty contains a text, then it gets a category; 69 transactions match" data-alt-en="Dialog Make a rule: if the counterparty contains a text, then it gets a category; 69 transactions match" data-alt-nl="Venster Make a rule: als de tegenpartij een tekst bevat, krijgt hij een categorie; 69 transacties passen"></a></div>
     </section>
-    <section class="feature">
-      <div><h2><span lang="en">Your rules do the sorting</span><span lang="nl">Jouw regels sorteren</span></h2><p><span lang="en">Describe once how a payment should be categorized; every matching transaction follows.</span><span lang="nl">Beschrijf één keer hoe een betaling gecategoriseerd moet worden; elke passende transactie volgt.</span></p></div>
-      <a class="frame" href="img/rules.png"><img src="img/rules.png" width="2000" height="1250" loading="lazy" alt="Rules page listing conditions, categories and matches" data-alt-en="Rules page listing conditions, categories and matches" data-alt-nl="Regelpagina met voorwaarden, categorieën en treffers"></a>
+    <section class="feature ">
+      <h2><span lang="en">Or go down the list</span><span lang="nl">Of loop de lijst af</span></h2><p><span lang="en">Pick a category per payment. Where the app recognizes one, it suggests it and shows how sure it is.</span><span lang="nl">Kies per betaling een categorie. Herkent de app er een, dan stelt hij die voor en laat zien hoe zeker hij is.</span></p>
+      <div class="shots"><a class="frame" style="max-width:1042px" href="img/categorize.png"><img src="img/categorize.png" width="2084" height="922" loading="lazy" alt="Transactions with a category picker; some already suggest Groceries with 67 percent" data-alt-en="Transactions with a category picker; some already suggest Groceries with 67 percent" data-alt-nl="Transacties met een categoriekeuze; sommige stellen al Groceries voor met 67 procent"></a></div>
     </section>
-    <section class="feature">
-      <div><h2><span lang="en">Money flow</span><span lang="nl">Geldstromen</span></h2><p><span lang="en">Follow every euro from where it came in to where it went.</span><span lang="nl">Volg elke euro van waar hij binnenkwam tot waar hij heen ging.</span></p></div>
-      <a class="frame" href="img/money-flow.png"><img src="img/money-flow.png" width="2000" height="1250" loading="lazy" alt="Flow diagram from income to spending and savings" data-alt-en="Flow diagram from income to spending and savings" data-alt-nl="Stroomdiagram van inkomen naar uitgaven en sparen"></a>
+    <section class="feature pair">
+      <h2><span lang="en">Every month at a glance</span><span lang="nl">Elke maand in één oogopslag</span></h2><p><span lang="en">Income against fixed costs, everyday necessities, discretionary and one-off spending, and the categories that take most.</span><span lang="nl">Inkomen naast vaste lasten, dagelijkse, vrije en eenmalige uitgaven, en de categorieën die het meeste kosten.</span></p>
+      <div class="shots"><a class="frame" style="max-width:610px" href="img/cashflow.png"><img src="img/cashflow.png" width="1220" height="478" loading="lazy" alt="Chart per month with stacked spending and an income line" data-alt-en="Chart per month with stacked spending and an income line" data-alt-nl="Grafiek per maand met gestapelde uitgaven en een inkomenslijn"></a><a class="frame" style="max-width:407px" href="img/where.png"><img src="img/where.png" width="814" height="625" loading="lazy" alt="Bars per category: rent, groceries, health insurance and more" data-alt-en="Bars per category: rent, groceries, health insurance and more" data-alt-nl="Balken per categorie: huur, boodschappen, zorgverzekering en meer"></a></div>
     </section>
-    <section class="feature">
-      <div><h2><span lang="en">Fixed costs</span><span lang="nl">Vaste lasten</span></h2><p><span lang="en">Rent, insurance, subscriptions and memberships, and the share of your income they take.</span><span lang="nl">Huur, verzekeringen, abonnementen en lidmaatschappen, en welk deel van je inkomen ze kosten.</span></p></div>
-      <a class="frame" href="img/fixed-costs.png"><img src="img/fixed-costs.png" width="2000" height="1250" loading="lazy" alt="Fixed costs per month and as a share of income" data-alt-en="Fixed costs per month and as a share of income" data-alt-nl="Vaste lasten per maand en als deel van het inkomen"></a>
+    <section class="feature ">
+      <h2><span lang="en">Follow every euro</span><span lang="nl">Volg elke euro</span></h2><p><span lang="en">From where it came in to where it went.</span><span lang="nl">Van waar hij binnenkwam tot waar hij heen ging.</span></p>
+      <div class="shots"><a class="frame" style="max-width:1011px" href="img/moneyflow.png"><img src="img/moneyflow.png" width="2022" height="683" loading="lazy" alt="Flow diagram from income to spending, investing and savings" data-alt-en="Flow diagram from income to spending, investing and savings" data-alt-nl="Stroomdiagram van inkomen naar uitgaven, beleggen en sparen"></a></div>
     </section>
-    <section class="feature">
-      <div><h2><span lang="en">Balance and net worth</span><span lang="nl">Balans en vermogen</span></h2><p><span lang="en">What you own, what you owe and what changed since last month.</span><span lang="nl">Wat je hebt, wat je moet betalen en wat er sinds vorige maand veranderde.</span></p></div>
-      <a class="frame" href="img/balance.png"><img src="img/balance.png" width="2000" height="1250" loading="lazy" alt="Balance page with accounts, investments, loans and net worth" data-alt-en="Balance page with accounts, investments, loans and net worth" data-alt-nl="Balanspagina met rekeningen, beleggingen, leningen en vermogen"></a>
+    <section class="feature ">
+      <h2><span lang="en">See what returns every month</span><span lang="nl">Zie wat elke maand terugkomt</span></h2><p><span lang="en">Rent, insurance, subscriptions and memberships, with the yearly ones where they belong.</span><span lang="nl">Huur, verzekeringen, abonnementen en lidmaatschappen, met de jaarlijkse op hun plek.</span></p>
+      <div class="shots"><a class="frame" style="max-width:1026px" href="img/fixed.png"><img src="img/fixed.png" width="2052" height="962" loading="lazy" alt="Chart of fixed costs per month with rent on its own line" data-alt-en="Chart of fixed costs per month with rent on its own line" data-alt-nl="Grafiek van vaste lasten per maand met huur op een eigen lijn"></a></div>
     </section>
-    <section class="feature">
-      <div><h2><span lang="en">Investments</span><span lang="nl">Beleggingen</span></h2><p><span lang="en">Value, result and yearly return of what you hold.</span><span lang="nl">Waarde, resultaat en jaarrendement van wat je bezit.</span></p></div>
-      <a class="frame" href="img/investing.png"><img src="img/investing.png" width="2000" height="1250" loading="lazy" alt="Portfolio value over time and result per year" data-alt-en="Portfolio value over time and result per year" data-alt-nl="Portefeuillewaarde door de tijd en resultaat per jaar"></a>
+    <section class="feature ">
+      <h2><span lang="en">What you own, minus what you owe</span><span lang="nl">Wat je hebt, min wat je schuldig bent</span></h2><p><span lang="en">Accounts, cash, investments and loans add up to your net worth.</span><span lang="nl">Rekeningen, contant geld, beleggingen en leningen tellen op tot je vermogen.</span></p>
+      <div class="shots"><a class="frame" style="max-width:508px" href="img/balance.png"><img src="img/balance.png" width="1017" height="541" loading="lazy" alt="Bars from checking, savings, cash, investments and student loan to net worth" data-alt-en="Bars from checking, savings, cash, investments and student loan to net worth" data-alt-nl="Balken van betaalrekening, sparen, contant, beleggingen en studieschuld naar vermogen"></a></div>
     </section>
-    <section class="feature">
-      <div><h2><span lang="en">Light or dark</span><span lang="nl">Licht of donker</span></h2><p><span lang="en">Every page works in both.</span><span lang="nl">Elke pagina werkt in beide.</span></p></div>
-      <a class="frame" href="img/cash-flow-dark.png"><img src="img/cash-flow-dark.png" width="2000" height="1250" loading="lazy" alt="Cash flow page in dark mode" data-alt-en="Cash flow page in dark mode" data-alt-nl="Cashflowpagina in donkere modus"></a>
+    <section class="feature ">
+      <h2><span lang="en">Your investments, honestly</span><span lang="nl">Je beleggingen, eerlijk</span></h2><p><span lang="en">What you put in, what it is worth now and the return per year after fees.</span><span lang="nl">Wat je inlegde, wat het nu waard is en het rendement per jaar na kosten.</span></p>
+      <div class="shots"><a class="frame" style="max-width:1026px" href="img/investing.png"><img src="img/investing.png" width="2052" height="708" loading="lazy" alt="Portfolio value against the money put in, with result and yearly return" data-alt-en="Portfolio value against the money put in, with result and yearly return" data-alt-nl="Portefeuillewaarde naast de inleg, met resultaat en jaarrendement"></a></div>
     </section>
+    <section class="feature ">
+      <h2><span lang="en">Close the month with a checklist</span><span lang="nl">Sluit de maand af met een checklist</span></h2><p><span lang="en">Get everything in, sort the transactions, look at the result. The app keeps track of what is still open.</span><span lang="nl">Alles binnenhalen, transacties sorteren, resultaat bekijken. De app houdt bij wat nog openstaat.</span></p>
+      <div class="shots"><a class="frame" style="max-width:1026px" href="img/month.png"><img src="img/month.png" width="2052" height="939" loading="lazy" alt="Month close with three columns of open and finished tasks" data-alt-en="Month close with three columns of open and finished tasks" data-alt-nl="Maandafsluiting met drie kolommen openstaande en afgeronde taken"></a></div>
+    </section>
+
+  <section id="data">
+    <h2><span lang="en">Your data stays on your PC</span><span lang="nl">Je gegevens blijven op je pc</span></h2>
+    <div class="pc">
+      <p class="place"><span lang="en">On your computer</span><span lang="nl">Op je computer</span></p>
+      <ol class="steps"><li><h3><span lang="en">Your bank export</span><span lang="nl">Je bankexport</span></h3><p><span lang="en">You download it yourself. The app never logs in to your bank.</span><span lang="nl">Die download je zelf. De app logt nooit in bij je bank.</span></p><svg class="arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><h3><span lang="en">Your sheets and rules</span><span lang="nl">Jouw bladen en regels</span></h3><p><span lang="en">Excel input sheets and rules, as files in your own folder.</span><span lang="nl">Excel-invoerbladen en regels, als bestanden in je eigen map.</span></p><svg class="arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><h3><span lang="en">The app</span><span lang="nl">De app</span></h3><p><span lang="en">Sorts every payment and makes backups, on your computer.</span><span lang="nl">Sorteert elke betaling en maakt back-ups, op je computer.</span></p><svg class="arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><h3><span lang="en">Your dashboard</span><span lang="nl">Je dashboard</span></h3><p><span lang="en">Opens in your browser, but is not a website: it runs on your PC.</span><span lang="nl">Opent in je browser, maar is geen website: het draait op je pc.</span></p></li></ol>
+      <p class="never"><span lang="en">Your payments, balances, accounts and files are never sent.</span><span lang="nl">Je betalingen, saldi, rekeningen en bestanden worden nooit verstuurd.</span></p>
+    </div>
+    <div class="net">
+      <p class="place"><span lang="en">The only times the app uses the internet</span><span lang="nl">De enige keren dat de app internet gebruikt</span></p>
+      <ul><li><div><h3><span lang="en">Share prices</span><span lang="nl">Koersen</span></h3><p>Yahoo Finance · <span lang="en">Only after you allow it</span><span lang="nl">Alleen na jouw toestemming</span></p></div>
+          <div class="out"><b><span lang="en">Goes out</span><span lang="nl">Gaat eruit</span></b><span lang="en">The ticker symbols you hold or watch</span><span lang="nl">De tickersymbolen die je hebt of volgt</span></div>
+          <div class="in"><b><span lang="en">Comes in</span><span lang="nl">Komt binnen</span></b><span lang="en">Prices</span><span lang="nl">Koersen</span></div></li><li><div><h3><span lang="en">License check</span><span lang="nl">Licentiecontrole</span></h3><p>Polar · <span lang="en">Only with a Premium key</span><span lang="nl">Alleen met een Premium-sleutel</span></p></div>
+          <div class="out"><b><span lang="en">Goes out</span><span lang="nl">Gaat eruit</span></b><span lang="en">Your key, the number of this installation and the app version</span><span lang="nl">Je sleutel, het nummer van deze installatie en de appversie</span></div>
+          <div class="in"><b><span lang="en">Comes in</span><span lang="nl">Komt binnen</span></b><span lang="en">Valid or not</span><span lang="nl">Geldig of niet</span></div></li><li><div><h3><span lang="en">New version check</span><span lang="nl">Nieuwe versie zoeken</span></h3><p>GitHub · <span lang="en">From version 0.4.2, off until you switch it on</span><span lang="nl">Vanaf versie 0.4.2, uit tot je het aanzet</span></p></div>
+          <div class="out"><b><span lang="en">Goes out</span><span lang="nl">Gaat eruit</span></b><span lang="en">Nothing about you</span><span lang="nl">Niets over jou</span></div>
+          <div class="in"><b><span lang="en">Comes in</span><span lang="nl">Komt binnen</span></b><span lang="en">The latest version number</span><span lang="nl">Het nieuwste versienummer</span></div></li></ul>
+      <p class="note"><span lang="en">Like any website, the other side does see your internet (IP) address.</span><span lang="nl">Net als bij elke website ziet de andere kant wel je internetadres (IP).</span></p>
+    </div>
+  </section>
 
   <div class="more">
     <section>
@@ -123,9 +163,8 @@
       </ol>
     </section>
     <section>
-      <h2><span lang="en">Requirements and privacy</span><span lang="nl">Vereisten en privacy</span></h2>
+      <h2><span lang="en">Requirements</span><span lang="nl">Vereisten</span></h2>
       <p><span lang="en">Rabobank and ABN AMRO exports are recognized; for another bank you describe the columns of its CSV file.</span><span lang="nl">Exports van Rabobank en ABN AMRO worden herkend; bij een andere bank beschrijf je de kolommen van het CSV-bestand.</span></p>
-      <p><span lang="en">Your bank files, profile and results stay on your computer. The app uses the internet to check a Premium license key (through Polar) and, only after you allow it, to look up share prices (Yahoo Finance).</span><span lang="nl">Je bankbestanden, profiel en resultaten blijven op je computer. De app gebruikt internet om een Premium-licentiesleutel te controleren (via Polar) en, alleen na jouw toestemming, om koersen op te zoeken (Yahoo Finance).</span></p>
       <p><span lang="en">Payments are handled by Polar, the reseller and merchant of record.</span><span lang="nl">Betalingen lopen via Polar, de wederverkoper en officiële verkoper.</span></p>
     </section>
   </div>

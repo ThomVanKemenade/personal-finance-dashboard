@@ -4,50 +4,72 @@ A personal finance app for Windows without a bank connection. Your financial dat
 
 **[Download free](https://buy.polar.sh/polar_cl_0DqiUiFQvaiHI3JBzxmzzrzy6dfNiv3OBw3Cs0hA2s7)** · **[Buy Premium](https://buy.polar.sh/polar_cl_9AwnfuyKlXugsbz1jVlJAnjLIMRIghfmYlmr008aVcl)** · [Website (EN / NL)](https://thomvankemenade.github.io/personal-finance-dashboard/)
 
-![Overview](img/overview.png)
+![Money at a glance](img/money.png)
 
 All screenshots show made-up demo data.
 
-## Cash flow
+## Categorizing takes minutes, not evenings
 
-Income, spending, savings and investments per month, split into fixed, everyday, discretionary and one-off.
+The app puts the biggest groups without a category on top. One click makes a rule for all of them, and for every payment like it that comes later.
 
-![Cash flow page with totals, a monthly chart and top categories](img/cash-flow.png)
+![List of counterparties without a category, each with a button Rule for all](img/groups.png)
 
-## Your rules do the sorting
+![Dialog Make a rule: if the counterparty contains a text, then it gets a category; 69 transactions match](img/rule.png)
 
-Describe once how a payment should be categorized; every matching transaction follows.
+## Or go down the list
 
-![Rules page listing conditions, categories and matches](img/rules.png)
+Pick a category per payment. Where the app recognizes one, it suggests it and shows how sure it is.
 
-## Money flow
+![Transactions with a category picker; some already suggest Groceries with 67 percent](img/categorize.png)
 
-Follow every euro from where it came in to where it went.
+## Every month at a glance
 
-![Flow diagram from income to spending and savings](img/money-flow.png)
+Income against fixed costs, everyday necessities, discretionary and one-off spending, and the categories that take most.
 
-## Fixed costs
+![Chart per month with stacked spending and an income line](img/cashflow.png)
 
-Rent, insurance, subscriptions and memberships, and the share of your income they take.
+![Bars per category: rent, groceries, health insurance and more](img/where.png)
 
-![Fixed costs per month and as a share of income](img/fixed-costs.png)
+## Follow every euro
 
-## Balance and net worth
+From where it came in to where it went.
 
-What you own, what you owe and what changed since last month.
+![Flow diagram from income to spending, investing and savings](img/moneyflow.png)
 
-![Balance page with accounts, investments, loans and net worth](img/balance.png)
+## See what returns every month
 
-## Investments
+Rent, insurance, subscriptions and memberships, with the yearly ones where they belong.
 
-Value, result and yearly return of what you hold.
+![Chart of fixed costs per month with rent on its own line](img/fixed.png)
 
-![Portfolio value over time and result per year](img/investing.png)
+## What you own, minus what you owe
 
-## Light or dark
+Accounts, cash, investments and loans add up to your net worth.
 
-Every page works in both.
+![Bars from checking, savings, cash, investments and student loan to net worth](img/balance.png)
 
-![Cash flow page in dark mode](img/cash-flow-dark.png)
+## Your investments, honestly
+
+What you put in, what it is worth now and the return per year after fees.
+
+![Portfolio value against the money put in, with result and yearly return](img/investing.png)
+
+## Close the month with a checklist
+
+Get everything in, sort the transactions, look at the result. The app keeps track of what is still open.
+
+![Month close with three columns of open and finished tasks](img/month.png)
+
+## Your data stays on your PC
+
+Your payments, balances, accounts and files are never sent. The only times the app uses the internet:
+
+| What | When | Goes out | Comes in |
+|---|---|---|---|
+| Share prices (Yahoo Finance) | Only after you allow it | The ticker symbols you hold or watch | Prices |
+| License check (Polar) | Only with a Premium key | Your key, the number of this installation and the app version | Valid or not |
+| New version check (GitHub) | From version 0.4.2, off until you switch it on | Nothing about you | The latest version number |
+
+Like any website, the other side does see your internet (IP) address.
 
 Not financial or tax advice. No warranty. Use at your own risk.
