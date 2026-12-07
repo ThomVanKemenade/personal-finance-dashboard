@@ -66,9 +66,9 @@ Your payments, balances, accounts and files are never sent. The only times the a
 
 | What | When | Goes out | Comes in |
 |---|---|---|---|
-| Share prices (Yahoo Finance) | Only after you allow it. When you update the dashboard and prices are missing or more than 5 days old. | Ticker symbols: what you hold or watch, and the indices the app compares with | Past and current prices |
-| Update check (GitHub) | From version 0.4.2. Off until you switch it on; then once a day while the app runs, or when you ask for it. | Nothing about you, not even your version | The latest version number and a link |
-| Premium license (Polar) | Only with a license key: when you add or remove it, and while the app runs at most once every 12 hours. Offline, Premium keeps working for 30 days. | Your key, the number of this installation and the app version | Whether the key is valid |
+| Share prices (Yahoo Finance) | Only after you allow it. When you update the dashboard and prices are missing or more than 5 days old. Switch it off any time in Settings; you can then enter prices by hand. | Ticker symbols: what you hold or watch, and the indices the app compares with. No amounts, numbers of shares or accounts | Past and current prices |
+| Update check (GitHub) | From version 0.4.2. Off until you switch it on; then once a day while the app runs. The button Check for updates looks right away. | Nothing about you, not even your version | The latest version number and a link |
+| Premium license (Polar) | Only with a license key, so never in the free version: when you activate or remove it, and while the app runs at most once every 12 hours. Offline, Premium keeps working for 30 days after the last check. | Your key, the number of this installation and the app version. No financial data | Whether the key is valid |
 
 Like any website, the other side does see your internet (IP) address.
 
