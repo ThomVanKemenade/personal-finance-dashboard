@@ -1,0 +1,20 @@
+name: Suggest an idea
+description: A feature, an improvement or a new bank
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "**This page is public. Do not post bank files, amounts, account numbers or names.** For a new bank, describe the column names of its export; do not attach the file."
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What does it help you with?
+    validations:
+      required: true

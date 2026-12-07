@@ -6,8 +6,6 @@ A personal finance app for Windows without a bank connection. Your financial dat
 
 ![Money at a glance](img/money.png)
 
-All screenshots show made-up demo data.
-
 ## Categorizing takes minutes, not evenings
 
 The app puts the biggest groups without a category on top. One click makes a rule for all of them, and for every payment like it that comes later.
@@ -71,5 +69,7 @@ Your payments, balances, accounts and files are never sent. The only times the a
 | Premium license (Polar) | Only with a license key, so never in the free version: when you activate or remove it, and while the app runs at most once every 12 hours. Offline, Premium keeps working for 30 days after the last check. | Your key, the number of this installation and the app version. No financial data | Whether the key is valid |
 
 Like any website, the other side does see your internet (IP) address.
+
+[Report a problem or suggest an idea](https://github.com/ThomVanKemenade/personal-finance-dashboard/issues/new/choose)
 
 Not financial or tax advice. No warranty. Use at your own risk.
