@@ -71,7 +71,26 @@
   footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 16px 0 40px; font-size: 14px; color: var(--muted); }
   @media (max-width: 760px) { .frame { overflow-x: auto; } .frame img { min-width: 620px; } .pair .shots, .steps, .net li { grid-template-columns: minmax(0, 1fr); } .net li { gap: 8px; } .arrow { right: calc(50% - 12px); top: auto; bottom: -28px; transform: rotate(90deg); } .feature { margin-top: 56px; } .band { padding-bottom: 100px; } .hero { margin-top: -70px; } }
   @media (prefers-reduced-motion: no-preference) { .btn { transition: transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s; } }
-</style>
+  #box { border: 0; padding: 0; background: none; max-width: min(1100px, 94vw); max-height: 92vh; overflow: auto; }
+  #box img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  #box::backdrop { background: rgb(8 12 28 / .85); }
+  #box form { position: sticky; top: 8px; height: 0; text-align: right; padding-right: 8px; }
+  #box button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #142a63; font-size: 18px; cursor: pointer; }
+  .switch { position: fixed; right: 12px; bottom: 12px; z-index: 5; background: #142a63; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; box-shadow: var(--shadow); }
+  .switch a { color: #fff; margin-left: 8px; }
+  .switch a[aria-current] { font-weight: 700; text-decoration: none; background: #fff; color: #142a63; border-radius: 6px; padding: 0 7px; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .duo h2 { font-size: 22px; } .duo p { color: var(--muted); }
+  [role="tablist"] { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 64px 0 20px; }
+  [role="tab"] { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--text); cursor: pointer; }
+  [role="tab"][aria-selected="true"] { background: var(--band); border-color: var(--band); color: #fff; }
+  [role="tabpanel"] { text-align: center; } [role="tabpanel"] > p { color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 56px; }
+  .tiles figure { margin: 0; } .tiles .frame { aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+  .tiles picture img { height: 100%; object-fit: cover; object-position: top left; } .tiles picture { display: block; height: 100%; }
+  .tiles h2 { font-size: 20px; margin: 14px 0 2px; } .tiles p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr); } .tiles { grid-template-columns: minmax(0, 1fr); } .hero { margin-top: -110px; } }
+  .step + .step { margin-top: 44px; } .step > p { color: var(--muted); }</style>
 </head>
 <body>
 <header class="band">
@@ -95,45 +114,20 @@
 </header>
 
 <main class="wrap">
-  <div class="hero">
-    <a class="frame" style="max-width:1076px" href="img/money.png"><img src="img/money.png" width="2152" height="338" alt="Spent, left over, net worth and investments for one month" data-alt-en="Spent, left over, net worth and investments for one month" data-alt-nl="Uitgegeven, overgehouden, vermogen en beleggingen voor één maand"></a>
-  </div>
-
-  <p class="intro"><span lang="en">Import the bank exports you download yourself. Simple Excel input sheets and smart rules sort every transaction; clear dashboards show where it all went.</span><span lang="nl">Importeer de bankexports die je zelf downloadt. Eenvoudige Excel-invoerbladen en slimme regels sorteren elke transactie; heldere dashboards laten zien waar alles bleef.</span> <a href="#data"><span lang="en">Where does your data go?</span><span lang="nl">Waar gaan je gegevens heen?</span></a></p>
-
-    <section class="feature ">
-      <h2><span lang="en">Categorizing takes minutes, not evenings</span><span lang="nl">Categoriseren kost minuten, geen avonden</span></h2><p><span lang="en">The app puts the biggest groups without a category on top. One click makes a rule for all of them, and for every payment like it that comes later.</span><span lang="nl">De app zet de grootste groepen zonder categorie bovenaan. Eén klik maakt een regel voor allemaal, en voor elke vergelijkbare betaling die nog komt.</span></p>
-      <div class="shots"><a class="frame" style="max-width:1026px" href="img/groups.png"><img src="img/groups.png" width="2052" height="408" loading="lazy" alt="List of counterparties without a category, each with a button Rule for all" data-alt-en="List of counterparties without a category, each with a button Rule for all" data-alt-nl="Lijst met tegenpartijen zonder categorie, elk met een knop Rule for all"></a><a class="frame" style="max-width:684px" href="img/rule.png"><img src="img/rule.png" width="1368" height="664" loading="lazy" alt="Dialog Make a rule: if the counterparty contains a text, then it gets a category; 69 transactions match" data-alt-en="Dialog Make a rule: if the counterparty contains a text, then it gets a category; 69 transactions match" data-alt-nl="Venster Make a rule: als de tegenpartij een tekst bevat, krijgt hij een categorie; 69 transacties passen"></a></div>
-    </section>
-    <section class="feature ">
-      <h2><span lang="en">Or go down the list</span><span lang="nl">Of loop de lijst af</span></h2><p><span lang="en">Pick a category per payment. Where the app recognizes one, it suggests it and shows how sure it is.</span><span lang="nl">Kies per betaling een categorie. Herkent de app er een, dan stelt hij die voor en laat zien hoe zeker hij is.</span></p>
-      <div class="shots"><a class="frame" style="max-width:1042px" href="img/categorize.png"><img src="img/categorize.png" width="2084" height="922" loading="lazy" alt="Transactions with a category picker; some already suggest Groceries with 67 percent" data-alt-en="Transactions with a category picker; some already suggest Groceries with 67 percent" data-alt-nl="Transacties met een categoriekeuze; sommige stellen al Groceries voor met 67 procent"></a></div>
-    </section>
-    <section class="feature pair">
-      <h2><span lang="en">Every month at a glance</span><span lang="nl">Elke maand in één oogopslag</span></h2><p><span lang="en">Income against fixed costs, everyday necessities, discretionary and one-off spending, and the categories that take most.</span><span lang="nl">Inkomen naast vaste lasten, dagelijkse, vrije en eenmalige uitgaven, en de categorieën die het meeste kosten.</span></p>
-      <div class="shots"><a class="frame" style="max-width:610px" href="img/cashflow.png"><img src="img/cashflow.png" width="1220" height="478" loading="lazy" alt="Chart per month with stacked spending and an income line" data-alt-en="Chart per month with stacked spending and an income line" data-alt-nl="Grafiek per maand met gestapelde uitgaven en een inkomenslijn"></a><a class="frame" style="max-width:407px" href="img/where.png"><img src="img/where.png" width="814" height="625" loading="lazy" alt="Bars per category: rent, groceries, health insurance and more" data-alt-en="Bars per category: rent, groceries, health insurance and more" data-alt-nl="Balken per categorie: huur, boodschappen, zorgverzekering en meer"></a></div>
-    </section>
-    <section class="feature ">
-      <h2><span lang="en">Follow every euro</span><span lang="nl">Volg elke euro</span></h2><p><span lang="en">From where it came in to where it went.</span><span lang="nl">Van waar hij binnenkwam tot waar hij heen ging.</span></p>
-      <div class="shots"><a class="frame" style="max-width:1011px" href="img/moneyflow.png"><img src="img/moneyflow.png" width="2022" height="683" loading="lazy" alt="Flow diagram from income to spending, investing and savings" data-alt-en="Flow diagram from income to spending, investing and savings" data-alt-nl="Stroomdiagram van inkomen naar uitgaven, beleggen en sparen"></a></div>
-    </section>
-    <section class="feature ">
-      <h2><span lang="en">See what returns every month</span><span lang="nl">Zie wat elke maand terugkomt</span></h2><p><span lang="en">Rent, insurance, subscriptions and memberships, with the yearly ones where they belong.</span><span lang="nl">Huur, verzekeringen, abonnementen en lidmaatschappen, met de jaarlijkse op hun plek.</span></p>
-      <div class="shots"><a class="frame" style="max-width:1026px" href="img/fixed.png"><img src="img/fixed.png" width="2052" height="962" loading="lazy" alt="Chart of fixed costs per month with rent on its own line" data-alt-en="Chart of fixed costs per month with rent on its own line" data-alt-nl="Grafiek van vaste lasten per maand met huur op een eigen lijn"></a></div>
-    </section>
-    <section class="feature ">
-      <h2><span lang="en">What you own, minus what you owe</span><span lang="nl">Wat je hebt, min wat je schuldig bent</span></h2><p><span lang="en">Accounts, cash, investments and loans add up to your net worth.</span><span lang="nl">Rekeningen, contant geld, beleggingen en leningen tellen op tot je vermogen.</span></p>
-      <div class="shots"><a class="frame" style="max-width:508px" href="img/balance.png"><img src="img/balance.png" width="1017" height="541" loading="lazy" alt="Bars from checking, savings, cash, investments and student loan to net worth" data-alt-en="Bars from checking, savings, cash, investments and student loan to net worth" data-alt-nl="Balken van betaalrekening, sparen, contant, beleggingen en studieschuld naar vermogen"></a></div>
-    </section>
-    <section class="feature ">
-      <h2><span lang="en">Your investments, honestly</span><span lang="nl">Je beleggingen, eerlijk</span></h2><p><span lang="en">What you put in, what it is worth now and the return per year after fees.</span><span lang="nl">Wat je inlegde, wat het nu waard is en het rendement per jaar na kosten.</span></p>
-      <div class="shots"><a class="frame" style="max-width:1026px" href="img/investing.png"><img src="img/investing.png" width="2052" height="708" loading="lazy" alt="Portfolio value against the money put in, with result and yearly return" data-alt-en="Portfolio value against the money put in, with result and yearly return" data-alt-nl="Portefeuillewaarde naast de inleg, met resultaat en jaarrendement"></a></div>
-    </section>
-    <section class="feature ">
-      <h2><span lang="en">Close the month with a checklist</span><span lang="nl">Sluit de maand af met een checklist</span></h2><p><span lang="en">Get everything in, sort the transactions, look at the result. The app keeps track of what is still open.</span><span lang="nl">Alles binnenhalen, transacties sorteren, resultaat bekijken. De app houdt bij wat nog openstaat.</span></p>
-      <div class="shots"><a class="frame" style="max-width:1026px" href="img/month.png"><img src="img/month.png" width="2052" height="939" loading="lazy" alt="Month close with three columns of open and finished tasks" data-alt-en="Month close with three columns of open and finished tasks" data-alt-nl="Maandafsluiting met drie kolommen openstaande en afgeronde taken"></a></div>
-    </section>
-
+  <div class="hero duo"><a class="frame" style="max-width:486px" href="img/networth-light.png" data-shot="networth"><picture><source media="(prefers-color-scheme: dark)" srcset="img/networth-dark.png"><img style=min-width:0 src="img/networth-light.png" width="972" height="550" alt="Net worth" data-alt-en="Net worth" data-alt-nl="Eigen vermogen"></picture></a><a class="frame" style="max-width:486px" href="img/spending-light.png" data-shot="spending"><picture><source media="(prefers-color-scheme: dark)" srcset="img/spending-dark.png"><img style=min-width:0 src="img/spending-light.png" width="972" height="548" alt="Spending by category" data-alt-en="Spending by category" data-alt-nl="Uitgaven per categorie"></picture></a></div>
+  <p class="intro"><span lang="en">Your net worth next to where the money goes.</span><span lang="nl">Je eigen vermogen naast waar het geld heen gaat.</span></p>
+  <div role="tablist" aria-label="Screens"><button role="tab" id="tab-categorize" aria-controls="p-categorize" aria-selected="true"><span lang="en">Categorize</span><span lang="nl">Categoriseren</span></button><button role="tab" id="tab-balance" aria-controls="p-balance" aria-selected="false"><span lang="en">Balance</span><span lang="nl">Balans</span></button><button role="tab" id="tab-month_report" aria-controls="p-month_report" aria-selected="false"><span lang="en">Month report</span><span lang="nl">Maandrapport</span></button><button role="tab" id="tab-year_report" aria-controls="p-year_report" aria-selected="false"><span lang="en">Year report</span><span lang="nl">Jaarrapport</span></button><button role="tab" id="tab-statement" aria-controls="p-statement" aria-selected="false"><span lang="en">Statement</span><span lang="nl">Afschrift</span></button></div>
+  <div role="tabpanel" id="p-categorize" aria-labelledby="tab-categorize"><div class="step"><h3><span lang="en">1. See what is still open</span><span lang="nl">1. Zie wat nog openstaat</span></h3><p><span lang="en">Payments without a category, grouped by counterparty.</span><span lang="nl">Betalingen zonder categorie, gegroepeerd per tegenpartij.</span></p><a class="frame" style="max-width:864px" href="img/groups-light.png" data-shot="groups"><picture><source media="(prefers-color-scheme: dark)" srcset="img/groups-dark.png"><img src="img/groups-light.png" width="1728" height="410" loading=lazy alt="1. See what is still open" data-alt-en="1. See what is still open" data-alt-nl="1. Zie wat nog openstaat"></picture></a></div><div class="step"><h3><span lang="en">2. One rule for all of them</span><span lang="nl">2. Eén regel voor allemaal</span></h3><p><span lang="en">Preview how many payments it matches. It also works on future ones.</span><span lang="nl">Zie vooraf hoeveel betalingen hij raakt. Hij werkt ook voor nieuwe.</span></p><a class="frame" style="max-width:684px" href="img/rule-light.png" data-shot="rule"><picture><source media="(prefers-color-scheme: dark)" srcset="img/rule-dark.png"><img style=min-width:0 src="img/rule-light.png" width="1368" height="664" loading=lazy alt="2. One rule for all of them" data-alt-en="2. One rule for all of them" data-alt-nl="2. Eén regel voor allemaal"></picture></a></div><div class="step"><h3><span lang="en">3. Or accept the suggestion</span><span lang="nl">3. Of neem het voorstel over</span></h3><p><span lang="en">The app recognises similar counterparties and proposes a category.</span><span lang="nl">De app herkent vergelijkbare tegenpartijen en stelt een categorie voor.</span></p><a class="frame" style="max-width:1026px" href="img/suggest-light.png" data-shot="suggest"><picture><source media="(prefers-color-scheme: dark)" srcset="img/suggest-dark.png"><img src="img/suggest-light.png" width="2052" height="641" loading=lazy alt="3. Or accept the suggestion" data-alt-en="3. Or accept the suggestion" data-alt-nl="3. Of neem het voorstel over"></picture></a></div></div>
+  <div role="tabpanel" id="p-balance" aria-labelledby="tab-balance" hidden><div class="step"><h2><span lang="en">Your balance sheet</span><span lang="nl">Je balans</span></h2><p><span lang="en">What you own, what you owe and what is yours.</span><span lang="nl">Wat je hebt, wat je schuldig bent en wat van jou is.</span></p><a class="frame" style="max-width:934px" href="img/balance-light.png" data-shot="balance"><picture><source media="(prefers-color-scheme: dark)" srcset="img/balance-dark.png"><img src="img/balance-light.png" width="1868" height="542" loading=lazy alt="Your balance sheet" data-alt-en="Your balance sheet" data-alt-nl="Je balans"></picture></a></div></div>
+  <div role="tabpanel" id="p-month_report" aria-labelledby="tab-month_report" hidden><div class="step"><h2><span lang="en">A report per month</span><span lang="nl">Een rapport per maand</span></h2><p><span lang="en">What came in and went out, compared with a usual month. Save it as PDF.</span><span lang="nl">Wat binnenkwam en uitging, vergeleken met een gewone maand. Sla het op als pdf.</span></p><a class="frame" style="max-width:810px" href="img/month_report-light.png" data-shot="month_report"><picture><source media="(prefers-color-scheme: dark)" srcset="img/month_report-dark.png"><img src="img/month_report-light.png" width="1620" height="1104" loading=lazy alt="A report per month" data-alt-en="A report per month" data-alt-nl="Een rapport per maand"></picture></a></div></div>
+  <div role="tabpanel" id="p-year_report" aria-labelledby="tab-year_report" hidden><div class="step"><h2><span lang="en">And per year</span><span lang="nl">En per jaar</span></h2><p><span lang="en">The same page for the whole year.</span><span lang="nl">Dezelfde pagina over het hele jaar.</span></p><a class="frame" style="max-width:810px" href="img/year_report-light.png" data-shot="year_report"><picture><source media="(prefers-color-scheme: dark)" srcset="img/year_report-dark.png"><img src="img/year_report-light.png" width="1620" height="1120" loading=lazy alt="And per year" data-alt-en="And per year" data-alt-nl="En per jaar"></picture></a></div></div>
+  <div role="tabpanel" id="p-statement" aria-labelledby="tab-statement" hidden><div class="step"><h2><span lang="en">One statement for all accounts</span><span lang="nl">Eén afschrift voor al je rekeningen</span></h2><p><span lang="en">Every payment with its category.</span><span lang="nl">Elke betaling met categorie.</span></p><a class="frame" style="max-width:1064px" href="img/statement-light.png" data-shot="statement"><picture><source media="(prefers-color-scheme: dark)" srcset="img/statement-dark.png"><img src="img/statement-light.png" width="2128" height="1180" loading=lazy alt="One statement for all accounts" data-alt-en="One statement for all accounts" data-alt-nl="Eén afschrift voor al je rekeningen"></picture></a></div></div>
+<script>
+  document.querySelectorAll('[role="tab"]').forEach((tab) => (tab.onclick = () => document.querySelectorAll('[role="tab"]').forEach((other) => {
+    other.setAttribute("aria-selected", other === tab);
+    document.getElementById(other.getAttribute("aria-controls")).hidden = other !== tab;
+  })));
+</script>
   <section id="data">
     <h2><span lang="en">Your data stays on your PC</span><span lang="nl">Je gegevens blijven op je pc</span></h2>
     <div class="pc">
@@ -185,6 +179,16 @@
   let saved; try { saved = localStorage.getItem("lang"); } catch (e) { /* storage blocked */ }
   setLang(saved || (navigator.language.startsWith("nl") ? "nl" : "en"));
   document.querySelectorAll("[data-set]").forEach((b) => (b.onclick = () => { setLang(b.dataset.set); try { localStorage.setItem("lang", b.dataset.set); } catch (e) { /* ignore */ } }));
+</script>
+<dialog id="box" aria-label="Screenshot"><form method="dialog"><button aria-label="Close">✕</button></form><img alt=""></dialog>
+<script>
+  const box = document.getElementById("box");
+  document.querySelectorAll("[data-shot]").forEach((a) => (a.onclick = (e) => {
+    e.preventDefault();
+    const img = box.querySelector("img");
+    img.src = a.querySelector("img").currentSrc || a.href; img.alt = a.querySelector("img").alt; box.showModal();
+  }));
+  box.onclick = (e) => { if (e.target === box) box.close(); };
 </script>
 </body>
 </html>
