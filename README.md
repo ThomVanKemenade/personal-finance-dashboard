@@ -9,43 +9,61 @@ A personal finance app for Windows without a bank connection. Your financial dat
 
 Your net worth next to where the money goes.
 
+## Your month at a glance
+
+What came in, what you spent and kept, and what is different from usual.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/overview-dark.png"><img src="img/overview-light.png" width="809" alt="Overview of November 2026: came in, spent, kept, and cards for net worth, fixed costs and month by month"></picture>
+
+## Close the month
+
+A short list of what is still left to do.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/close-dark.png"><img src="img/close-light.png" width="680" alt="Checklist of what is left before closing November 2026"></picture>
+
 ## Categorize
 
-**1. See what is still open.** Payments without a category, grouped by counterparty.
+**1. Per shop.** Payments without a category, grouped by shop. Choose once for all of them.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/groups-dark.png"><img src="img/groups-light.png" width="864" alt="Counterparties without a category, each with a button Rule for all"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/groups-dark.png"><img src="img/groups-light.png" width="809" alt="Payments without a category per shop, with a suggested category for all of them"></picture>
 
-**2. One rule for all of them.** Preview how many payments it matches. It also works on future ones.
+**2. Make it a rule.** See which payments it matches before you save. It also works on new ones.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/rule-dark.png"><img src="img/rule-light.png" width="684" alt="Dialog Make a rule: if the counterparty contains supermarket express, it becomes Groceries; 20 transactions match"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/rule-dark.png"><img src="img/rule-light.png" width="698" alt="New rule: counterparty contains supermarket express becomes Groceries, matching 20 payments"></picture>
 
-**3. Or accept the suggestion.** The app recognises similar counterparties and proposes a category.
+**3. Or go one by one.** The app proposes a category. Press a number to accept it.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/suggest-dark.png"><img src="img/suggest-light.png" width="1026" alt="Payments with a suggested category, Groceries with 67 percent"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/suggest-dark.png"><img src="img/suggest-light.png" width="809" alt="One payment with the suggested category Snacks and Coffee"></picture>
+
+## Your own categories
+
+Group, category and subcategory next to each other. Add and rename them yourself.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/categories-dark.png"><img src="img/categories-light.png" width="809" alt="Categories page with three columns: group, category and subcategory"></picture>
 
 ## Your balance sheet
 
 What you own, what you owe and what is yours.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/balance-dark.png"><img src="img/balance-light.png" width="934" alt="Balance sheet: bank accounts, investments and own home against mortgage, student loan and net worth"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/balance-dark.png"><img src="img/balance-light.png" width="947" alt="Balance sheet: bank accounts, investments and own home against mortgage, student loan and net worth"></picture>
 
 ## A report per month
 
 What came in and went out, compared with a usual month. Save it as PDF.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/month_report-dark.png"><img src="img/month_report-light.png" width="810" alt="Monthly report of July 2026"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/month_report-dark.png"><img src="img/month_report-light.png" width="777" alt="Monthly report of July 2026"></picture>
 
 ## And per year
 
 The same page for the whole year.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/year_report-dark.png"><img src="img/year_report-light.png" width="810" alt="Year to date report of 2026"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/year_report-dark.png"><img src="img/year_report-light.png" width="777" alt="Year to date report of 2026"></picture>
 
 ## One statement for all accounts
 
 Every payment with its category.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/statement-dark.png"><img src="img/statement-light.png" width="1064" alt="Statement with all payments of November 2026 and their categories"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/statement-dark.png"><img src="img/statement-light.png" width="877" alt="Statement with all payments of November 2026 and their categories"></picture>
 
 ## Your data stays on your PC
 
